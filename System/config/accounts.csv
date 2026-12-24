@@ -1,0 +1,5 @@
+﻿account,role,currency,rate_to_hkd,timezone,trip_id,note
+Everyday 2018,primary,HKD,1,Asia/Hong_Kong,,2018 book. Closed at 220157.85 and rolled into Main.
+Main,primary,HKD,1,Asia/Hong_Kong,,Main book since 2018-12-31. The source of truth for totals.
+Denmark Exchange,memo,DKK,1.1163,Europe/Copenhagen,exchange-2023,Detail only. Cost is already in Main as lump sums. Rate = 25369.15 HKD dormitory / 22726 DKK rent.
+Tokyo Solo Trip,memo,JPY,0.05,Asia/Tokyo,tokyo-busan-2024,Detail only. Cost is already in Main as Tokyo & Busan. Rate is approximate.

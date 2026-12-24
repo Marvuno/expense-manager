@@ -1,0 +1,153 @@
+﻿raw_category,raw_subcategory,flow,group,category,nature
+Food,Restaurant,expense,Food,Restaurant,Essential
+Food,Canteen,expense,Food,Restaurant,Essential
+Food,Van,expense,Food,Restaurant,Essential
+Life,Food / Drinks,expense,Food,Restaurant,Essential
+Food,Drinks,expense,Food,Drinks,Discretionary
+Food,Snack & Dessert,expense,Food,Snack & Dessert,Discretionary
+Food,Snack,expense,Food,Snack & Dessert,Discretionary
+Food,Dessert,expense,Food,Snack & Dessert,Discretionary
+Transportation,Taxi,expense,Transportation,Taxi,Discretionary
+Transportation,Public Transport,expense,Transportation,Public Transport,Essential
+Transportation,Bus,expense,Transportation,Public Transport,Essential
+Transportation,MTR,expense,Transportation,Public Transport,Essential
+Transportation,Railway,expense,Transportation,Public Transport,Essential
+Transportation,Ship,expense,Transportation,Public Transport,Essential
+Transportation,Cable Car,expense,Transportation,Public Transport,Essential
+Transportation,Other,expense,Transportation,Public Transport,Essential
+Life,Card Top-up,expense,Life,Card Top-up,Essential
+Life,Octopus,expense,Life,Card Top-up,Essential
+Transportation,Octopus,expense,Life,Card Top-up,Essential
+Transportation,Card Top-up,expense,Life,Card Top-up,Essential
+Home,Rent,expense,Home,Rent,Essential
+Life,Rent,expense,Home,Rent,Essential
+Home,Utilities,expense,Home,Utilities,Essential
+Life,Utilities,expense,Home,Utilities,Essential
+Home,Groceries,expense,Home,Groceries,Essential
+Life,Groceries,expense,Home,Groceries,Essential
+Home,Household Supplies,expense,Home,Household Supplies,Essential
+Life,Consumables,expense,Home,Household Supplies,Essential
+Life,Stationery,expense,Home,Household Supplies,Essential
+School,Stationery,expense,Home,Household Supplies,Essential
+Life,Repair,expense,Home,Household Supplies,Essential
+Life,Vehicle,expense,Home,Household Supplies,Essential
+Home,Furniture & Decor,expense,Home,Furniture & Decor,Essential
+Home,Furniture and Decor,expense,Home,Furniture & Decor,Essential
+Life,Homeware,expense,Home,Furniture & Decor,Essential
+Life,Decorations,expense,Home,Furniture & Decor,Essential
+Life,Furniture,expense,Home,Furniture & Decor,Essential
+Home,Family Contribution,expense,Home,Family Contribution,Essential
+Life,Household Expense,expense,Home,Family Contribution,Essential
+Life,Family Contribution,expense,Home,Family Contribution,Essential
+Life,Clothes,expense,Life,Clothes,Discretionary
+Clothes,Bottom,expense,Life,Clothes,Discretionary
+Clothes,Shoes,expense,Life,Clothes,Discretionary
+Clothes,Top,expense,Life,Clothes,Discretionary
+Life,Electronics,expense,Life,Electronics,Discretionary
+Electronics,Other Parts,expense,Life,Electronics,Discretionary
+Life,Phone & Internet,expense,Life,Phone & Internet,Essential
+Life,Phone and Internet,expense,Life,Phone & Internet,Essential
+Life,WiFi | Mobile Data,expense,Life,Phone & Internet,Essential
+Life,Data/Call,expense,Life,Phone & Internet,Essential
+Life,Subscription,expense,Life,Subscription,Discretionary
+Entertainment,Channel Subscription,expense,Life,Subscription,Discretionary
+Life,Miscellaneous,expense,Life,Miscellaneous,Discretionary
+Souvenirs,Souvenirs,expense,Life,Miscellaneous,Discretionary
+Health Care,Outpatient,expense,Health Care,Outpatient,Essential
+Health Care,Physiotherapy,expense,Health Care,Outpatient,Essential
+Health Care,Hospitalization,expense,Health Care,Outpatient,Essential
+Health Care,Specialists,expense,Health Care,Outpatient,Essential
+Health Care,Surgery,expense,Health Care,Outpatient,Essential
+Health Care,Dental,expense,Health Care,Dental,Essential
+Health Care,Body Check,expense,Health Care,Body Check,Essential
+Health Care,Medications,expense,Health Care,Medications,Essential
+Health Care,Vitamin,expense,Health Care,Medications,Essential
+Health Care,Insurance,expense,Health Care,Insurance,Essential
+Health Care,Haircut,expense,Health Care,Haircut,Discretionary
+Health Care,Body Care,expense,Health Care,Body Care,Discretionary
+Health Care,Massage,expense,Health Care,Body Care,Discretionary
+Personal,Personal Care,expense,Health Care,Body Care,Discretionary
+Entertainment,Sports,expense,Entertainment,Sports,Discretionary
+Entertainment,Competition,expense,Entertainment,Sports,Discretionary
+Competition,Comp,expense,Entertainment,Sports,Discretionary
+Entertainment,Gatherings,expense,Entertainment,Gatherings,Discretionary
+Entertainment,Party,expense,Entertainment,Gatherings,Discretionary
+Entertainment,Events,expense,Entertainment,Events,Discretionary
+Entertainment,Concert,expense,Entertainment,Events,Discretionary
+Entertainment,Attractions,expense,Entertainment,Attractions,Discretionary
+Entertainment,Themed Park,expense,Entertainment,Attractions,Discretionary
+Entertainment,Tourist Spots,expense,Entertainment,Attractions,Discretionary
+Entertainment,Tourist Destination,expense,Entertainment,Attractions,Discretionary
+Entertainment,Museum,expense,Entertainment,Attractions,Discretionary
+Entertainment,Staycation,expense,Entertainment,Staycation,Discretionary
+Entertainment,Gift,expense,Entertainment,Gift,Discretionary
+Personal,Gift,expense,Entertainment,Gift,Discretionary
+Entertainment,Leisure,expense,Entertainment,Leisure,Discretionary
+Entertainment,Entertainment,expense,Entertainment,Leisure,Discretionary
+Entertainment,Movies,expense,Entertainment,Leisure,Discretionary
+Entertainment,Camp,expense,Entertainment,Leisure,Discretionary
+Entertainment,Video Games,expense,Entertainment,Leisure,Discretionary
+Entertainment,Gambling,expense,Entertainment,Leisure,Discretionary
+Entertainment,Claw Machine,expense,Entertainment,Leisure,Discretionary
+Entertainment,Other,expense,Entertainment,Leisure,Discretionary
+Productivity,School,expense,Productivity,School,Essential
+Education,School,expense,Productivity,School,Essential
+Productivity,Tutorial (School),expense,Productivity,School,Essential
+School,Others,expense,Productivity,School,Essential
+Productivity,Professional Development,expense,Productivity,Professional Development,Essential
+Education,Professional Development,expense,Productivity,Professional Development,Essential
+Productivity,Book,expense,Productivity,Professional Development,Essential
+School,Book,expense,Productivity,Professional Development,Essential
+Productivity,Reading,expense,Productivity,Reading,Discretionary
+Productivity,Driving,expense,Productivity,Driving,Essential
+Education,Driving,expense,Productivity,Driving,Essential
+Financials,Bad Debt,expense,Financials,Bad Debt,Discretionary
+Personal,Loan To Others,expense,Financials,Bad Debt,Discretionary
+Financials,Donation,expense,Financials,Donation,Discretionary
+Personal,Donation,expense,Financials,Donation,Discretionary
+Financials,FX Difference,expense,Financials,FX Difference,Essential
+Financials,Loan Interest,expense,Financials,Loan Interest,Essential
+Financials,Relinquished Portion,expense,Financials,Relinquished Portion,Discretionary
+Financials,Money Given,expense,Financials,Relinquished Portion,Discretionary
+Financials,Remittance Fee,expense,Financials,Remittance Fee,Essential
+Financials,Bank Fees,expense,Financials,Remittance Fee,Essential
+Financials,Taxes,expense,Financials,Taxes,Essential
+Travel,Main Transport,expense,Travel,Flights & Trains,Discretionary
+Travel,Hotel,expense,Travel,Hotels,Discretionary
+Travel,Food,expense,Travel,Trip Food,Discretionary
+Travel,Groceries,expense,Travel,Trip Groceries,Discretionary
+Travel,Transport,expense,Travel,Local Transport,Discretionary
+Travel,Add Value,expense,Travel,Local Transport,Discretionary
+Travel,Driving,expense,Travel,Self-Driving,Discretionary
+Travel,Self-Driving,expense,Travel,Self-Driving,Discretionary
+Travel,Entertainment,expense,Travel,Trip Activities,Discretionary
+Travel,Souvenir,expense,Travel,Trip Shopping,Discretionary
+Travel,Souvenirs,expense,Travel,Trip Shopping,Discretionary
+Travel,Shopping,expense,Travel,Trip Shopping,Discretionary
+Travel,Clothes,expense,Travel,Trip Shopping,Discretionary
+Travel,Consumables,expense,Travel,Trip Shopping,Discretionary
+Travel,General,expense,Travel,Other Trip Costs,Discretionary
+Travel,Others,expense,Travel,Other Trip Costs,Discretionary
+Travel,Visa,expense,Travel,Other Trip Costs,Discretionary
+Travel,Currency Convert,expense,Travel,Other Trip Costs,Discretionary
+Income,Salary,income,Employment,Salary,Recurring
+Income,Pensions,income,Employment,Pension,Recurring
+Income,MPF,income,Employment,Pension,Recurring
+Income,Bonus,income,Employment,Bonus,Variable
+Income,Part-time Work,income,Employment,Part-time Work,Variable
+Income,Side Income,income,Other Income,Side Income,Variable
+Income,Pickup,income,Other Income,Side Income,Variable
+Income,Passive Income,income,Other Income,Side Income,Variable
+Income,Gifts,income,Other Income,Gifts Received,Variable
+Income,Rewards,income,Other Income,Rewards & Scholarships,Variable
+Income,Rebate/Incentives,income,Other Income,Rewards & Scholarships,Variable
+Income,Government Welfare,income,Other Income,Government,Variable
+Income,Realized P&L,investment,Investment,Realized PL,Variable
+Income,Unrealized P&L,investment,Investment,Unrealized PL,Variable
+Income,Returns,repayment,Unmatched Paybacks,Repayments,Repayment
+Income,Reimbursement,repayment,Unmatched Paybacks,Repayments,Repayment
+Income,Reimbursements,repayment,Unmatched Paybacks,Repayments,Repayment
+Income,Personal Savings,opening,Balance,Opening Balance,Balance
+Income,Revaluation,adjustment,Balance,Year-end Adjustment,Balance
+Income,Currency Convert,adjustment,Balance,Currency Exchange,Balance
+Income,Account Transfer,transfer,Balance,Transfer,Balance

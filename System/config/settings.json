@@ -1,0 +1,10 @@
+{
+  "backup_folder": "G:/My Drive/expensemanager/db",
+  "backup_pattern": "*.db",
+  "timezone": "Asia/Hong_Kong",
+  "base_currency": "HKD",
+  "repayment_match_days": 3,
+  "trip_booking_lookahead_days": 75,
+  "large_transaction_hkd": 5000,
+  "prepaid_family_above_hkd": 12000
+}

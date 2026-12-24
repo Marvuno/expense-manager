@@ -1,0 +1,16 @@
+﻿trip_id,trip_name,start_date,end_date,currency,name_source
+taiwan-2023,Taiwan,,,TWD,named
+exchange-2023,Denmark Exchange,2023-08-27,2024-01-30,DKK,named
+malaysia-2024,Malaysia,,,MYR,named
+tokyo-busan-2024,Tokyo & Busan,2024-05-21,2024-05-30,JPY,named
+shenzhen-2024,Shenzhen,2024-07-10,2024-07-10,CNY,named
+jiangmen-2025,Jiangmen,,,CNY,named
+guangzhou-2025,Guangzhou,2025-02-22,2025-02-23,CNY,named
+fukuoka-2025,Fukuoka,2025-03-29,2025-04-04,JPY,named
+dongguan-guangzhou-2025,Dongguan & Guangzhou,2025-04-18,2025-04-21,CNY,named
+vietnam-2025,Vietnam,2025-09-27,2025-10-05,VND,currency
+beijing-2025,Beijing,2025-10-28,2025-11-03,CNY,named
+guilin-2026,Guilin,2026-04-03,2026-04-07,CNY,named
+xinjiang-2026,Xinjiang,2026-09-20,2026-09-26,CNY,named
+chengdu-chongqing-2026,Chengdu & Chongqing,2026-10-18,2026-10-25,CNY,named
+jeju-2026,Jeju,2026-03-21,2026-03-25,KRW,named

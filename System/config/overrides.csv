@@ -1,0 +1,58 @@
+﻿raw_id,expect_amount,set_date,set_flow,set_group,set_category,set_trip,set_scope,spread_start,spread_months,exclude,status,note
+344,47303.51,,rollover,,,,,,,,rule,Main opening entry; same money as the 2018 book closing balance
+345,5487.29,,rollover,,,,,,,,rule,Main opening entry; same money as the 2018 book closing balance
+346,150000,,rollover,,,,,,,,rule,Main opening entry; same money as the 2018 book closing balance
+347,10040,,rollover,,,,,,,,rule,Main opening entry; same money as the 2018 book closing balance
+348,198,,rollover,,,,,,,,rule,Main opening entry; same money as the 2018 book closing balance
+528,7129.05,,rollover,,,,,,,,rule,Main opening entry; same money as the 2018 book closing balance
+1676,41145.44,,,,,exchange-2023,,,,,rule,Lump sum named EU Exchange
+2010,25369.15,,,,,exchange-2023,,,,,rule,Dormitory in Denmark
+1378,6661.66,,,,,taiwan-2023,,,,,rule,Named Taiwan
+1754,8613,,,,,malaysia-2024,,,,,rule,Named Malaysia
+3518,3347.18,,,,,chengdu-chongqing-2026,,,,,rule,Named Chongqing
+3519,527.62,,,,,chengdu-chongqing-2026,,,,,rule,Named Chongqing
+3520,209.64,,,,,chengdu-chongqing-2026,,,,,rule,Named Chongqing
+2377,420,,,,,guangzhou-2025,,,,,rule,Named GZ
+2653,18000,,,,,,,2025-07,6,,assumed,This looks like six months of 3000 paid at once
+3212,43200,,,,,,,2026-01,12,,assumed,This looks like a full year of 3600 a month
+1545,10000,,,Home,Family Contribution,,,,,,assumed,We counted this as family support because you wrote Mother
+1475,789.23,,,Travel,Other Trip Costs,exchange-2023,,,,,rule,Named payback during the Denmark exchange; nets against that trip
+1506,619.5,,,Travel,Other Trip Costs,exchange-2023,,,,,rule,Named payback during the Denmark exchange; nets against that trip
+1508,592.5,,,Travel,Other Trip Costs,exchange-2023,,,,,rule,Named payback during the Denmark exchange; nets against that trip
+1519,3278.94,,,Travel,Other Trip Costs,exchange-2023,,,,,rule,Named payback during the Denmark exchange; nets against that trip
+1523,889.93,,,Travel,Other Trip Costs,exchange-2023,,,,,rule,Named payback during the Denmark exchange; nets against that trip
+1538,5217,,,Travel,Other Trip Costs,exchange-2023,,,,,rule,Named payback during the Denmark exchange; nets against that trip
+1539,1739,,,Travel,Other Trip Costs,exchange-2023,,,,,rule,Named payback during the Denmark exchange; nets against that trip
+1547,10,,,Travel,Other Trip Costs,exchange-2023,,,,,rule,Named payback during the Denmark exchange; nets against that trip
+1553,35.63,,,Travel,Other Trip Costs,exchange-2023,,,,,rule,Named payback during the Denmark exchange; nets against that trip
+1567,799.62,,,Travel,Other Trip Costs,exchange-2023,,,,,rule,Named payback during the Denmark exchange; nets against that trip
+1568,77.58,,,Travel,Other Trip Costs,exchange-2023,,,,,rule,Named payback during the Denmark exchange; nets against that trip
+1572,743.61,,,Travel,Other Trip Costs,exchange-2023,,,,,rule,Named payback during the Denmark exchange; nets against that trip
+1581,139.86,,,Travel,Other Trip Costs,exchange-2023,,,,,rule,Named payback during the Denmark exchange; nets against that trip
+1583,1866.06,,,Travel,Other Trip Costs,exchange-2023,,,,,rule,Named payback during the Denmark exchange; nets against that trip
+1587,2672.61,,,Travel,Other Trip Costs,exchange-2023,,,,,rule,Named payback during the Denmark exchange; nets against that trip
+1590,427,,,Travel,Other Trip Costs,exchange-2023,,,,,rule,Named payback during the Denmark exchange; nets against that trip
+1591,427,,,Travel,Other Trip Costs,exchange-2023,,,,,rule,Named payback during the Denmark exchange; nets against that trip
+1594,693.6,,,Travel,Other Trip Costs,exchange-2023,,,,,rule,Named payback during the Denmark exchange; nets against that trip
+1595,346.79,,,Travel,Other Trip Costs,exchange-2023,,,,,rule,Named payback during the Denmark exchange; nets against that trip
+1596,20,,,Travel,Other Trip Costs,exchange-2023,,,,,rule,Named payback during the Denmark exchange; nets against that trip
+2378,5436,,,,,fukuoka-2025,,,,,confirmed,We linked this flight to your Fukuoka trip
+2379,550,,,,,fukuoka-2025,,,,,confirmed,We linked this Klook booking to your Fukuoka trip
+2295,1176,,,,,jiangmen-2025,,,,,rule,Named Jiangmen
+2304,-588,,,,,jiangmen-2025,,,,,assumed,This looks like half of the Jiangmen fare being paid back
+2457,2306,,,,,none,,,,,rule,Not for Fukuoka; trip unknown
+1670,21050,,,,,,,,,,confirmed,School fee
+2165,-10000,,,,,,,,,,confirmed,Dental payback
+2244,10000,,,,,,,,,,confirmed,Dental treatment
+3218,4180.96,,,,,jeju-2026,,,,,rule,Jeju March 2026
+3221,125.11,,,,,jeju-2026,,,,,rule,Jeju March 2026
+3222,68.06,,,,,jeju-2026,,,,,rule,Jeju March 2026
+3298,277.28,,,,,jeju-2026,,,,,rule,Jeju March 2026
+3299,258.74,,,,,jeju-2026,,,,,rule,Jeju March 2026
+3306,771,,,,,jeju-2026,,,,,confirmed,Jeju March 2026
+3307,74.21,,,,,jeju-2026,,,,,confirmed,Jeju March 2026
+3308,118.27,,,,,jeju-2026,,,,,confirmed,Jeju March 2026
+3309,10.53,,,,,jeju-2026,,,,,confirmed,Jeju March 2026
+3304,155.17,,,,,jeju-2026,,,,,confirmed,Jeju March 2026
+3305,221.35,,,,,jeju-2026,,,,,confirmed,Jeju March 2026
+3694,-98,,,,,,,,,,confirmed,Not a duplicate of 3693
