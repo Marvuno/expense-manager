@@ -34,10 +34,8 @@ def review(rows, cfg):
                 s is not r and s["flow"] == "transfer" and s["account"] == r["account"] and s["date"] == r["date"]
                 and abs(s["signed_hkd"] + r["signed_hkd"]) < 0.01 for s in rows):
             add("medium", "Transfer With No Match", r, "The two sides of this transfer do not match, so your net worth moved for no clear reason.")
-        if r["trip_basis"] == "suggested":
-            add("low", "Best Guess at a Trip", r, f"Paid before a trip, so it was linked to {cfg['trips'][r['trip_id']]['trip_name']}.")
         if r["group"] == "Travel" and not r["trip_id"] and r["in_totals"]:
-            add("low", "Not Linked to a Trip", r, "Which trip was this for? You can link it in config/overrides.csv.")
+            add("low", "Not Linked to a Trip", r, "Which trip was this for? Add its tag in the app, such as #Guilin2026.")
         if r["flow"] == "expense" and r["in_totals"] and abs(r["signed_hkd"]) >= big and not r["description"] and not r["rule_status"]:
             add("medium", "Large Payment, No Description", r, "Do you remember what this was? A short description would help.")
         if r["flow"] == "income" and r["signed_hkd"] < 0:

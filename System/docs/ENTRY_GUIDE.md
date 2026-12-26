@@ -4,14 +4,19 @@ Enter the amount and category in the app, and your investment result once a year
 
 ## Trips
 
-Put one tag, such as `#Okinawa2027`, in the description of any one payment made during the trip, such as a meal. The rest of the trip follows.
+Put one tag, such as `#Guilin2026`, in the description of any one payment made during the trip. Travel payments on the same run of days follow it.
 
-Tag other payments only when:
+Tag these payments too, because they are never guessed:
 
-- you have two trips close together: tag the flight and hotels too, so they go to the right one
-- you settle shared costs after coming home
+- flights and trains
+- hotels and tickets paid well before the trip
+- shared costs settled after coming home
 
-Always use the same spelling, with no spaces. Include the year, so a second visit counts as a new trip.
+The year is the year of the trip, not of the payment. If you leave it out, the payment's year is used.
+
+For a trip to several places, join the names: `#BusanTokyo2027`. It stays one trip and shows as two dots on the map.
+
+A place that is not on the map can be added to `config/places.csv` with its latitude and longitude. One name can have several lines, as `Exchange` does.
 
 ## Other Optional Codes
 

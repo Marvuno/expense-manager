@@ -1,4 +1,4 @@
-"""What Refresh.bat runs: find the newest backup in Google Drive, then rebuild Dashboard.html."""
+"""What Refresh.bat runs: find the newest backup in Google Drive then rebuild Dashboard.html."""
 import json
 from pathlib import Path
 

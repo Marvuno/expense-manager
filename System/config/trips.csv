@@ -1,6 +1,6 @@
 ﻿trip_id,trip_name,start_date,end_date,currency,name_source
 taiwan-2023,Taiwan,,,TWD,named
-exchange-2023,Denmark Exchange,2023-08-27,2024-01-30,DKK,named
+exchange-2023,Exchange Travels,2023-08-27,2024-01-30,DKK,named
 malaysia-2024,Malaysia,,,MYR,named
 tokyo-busan-2024,Tokyo & Busan,2024-05-21,2024-05-30,JPY,named
 shenzhen-2024,Shenzhen,2024-07-10,2024-07-10,CNY,named

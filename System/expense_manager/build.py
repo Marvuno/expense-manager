@@ -75,6 +75,12 @@ def main(root=load.ROOT):
     if len(rows) != len(raw) or not ok:
         raise SystemExit(f"STOPPED: totals do not tie out (app {app}, left out {left_out}, clean {clean}). Old output kept.")
 
+    # A fresh download has none of these yet
+    for folder in ("data/clean", "data/manual", "review"):
+        (root / folder).mkdir(parents=True, exist_ok=True)
+    balances = root / "data" / "manual" / "balances.csv"
+    if not balances.exists():
+        load.write_csv(balances, ["date", "place", "type", "balance_hkd", "note"], [])
     out = root / "data" / "clean" / "expense_manager.db"
     old = {}
     if out.exists():
@@ -100,7 +106,7 @@ def main(root=load.ROOT):
     con.executemany("INSERT INTO monthly_smoothed VALUES (?,?,?,?)", smoothed(rows))
     con.execute("CREATE TABLE balances (date TEXT, place TEXT, type TEXT, balance_hkd REAL, note TEXT)")
     con.executemany("INSERT INTO balances VALUES (?,?,?,?,?)",
-                    [list(b.values()) for b in load.read_dated(root / "data" / "manual" / "balances.csv", "date") if b["date"]])
+                    [list(b.values()) for b in load.read_dated(balances, "date") if b["date"]])
     con.execute("CREATE TABLE build_info (source_file TEXT, as_of TEXT, built_at TEXT, rows INTEGER, app_balance REAL, left_out REAL, clean_balance REAL)")
     con.execute("INSERT INTO build_info VALUES (?,?,?,?,?,?,?)",
                 (src.name, as_of, datetime.now().isoformat(timespec="seconds"), len(rows), app, left_out, clean))

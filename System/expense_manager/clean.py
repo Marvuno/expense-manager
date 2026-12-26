@@ -1,7 +1,9 @@
 """Apply the rules. Input: raw app rows. Output: one clean dict per row."""
 import hashlib, re
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, timezone
 from zoneinfo import ZoneInfo
+
+from . import places
 
 FX = re.compile(r"(?<!\S)([\d.,]+)\s*([A-Z]{3})\s*=\s*([\d.,]+)\s*([A-Z]{3})(?!\S)")
 # Used only when the app kept a foreign amount but lost the currency code.
@@ -11,7 +13,6 @@ FRACTIONS = (1, 1 / 2, 1 / 3, 2 / 3, 1 / 4, 3 / 4)
 
 # Short codes typed in the app's description: #Trip, @Person, *Months
 CODE_TRIP, CODE_PERSON, CODE_MONTHS = re.compile(r"(?:^|(?<=\s))#(\w[\w-]*)"), re.compile(r"(?:^|(?<=\s))@(\w[\w-]*)"), re.compile(r"(?:^|(?<=\s))\*(\d{1,2})(?=\s|$)")
-ON_THE_GROUND = {"Trip Food", "Trip Groceries", "Self-Driving", "Local Transport", "Trip Activities", "Trip Shopping"}
 
 
 def slug(x):
@@ -111,61 +112,39 @@ def clean_rows(raw, cfg, as_of):
     return out
 
 
+YEAR = re.compile(r"20\d\d$")
+
+
 def tagged_trips(rows, cfg):
-    """Link rows marked #Trip. A new name makes a new trip; its dates come from the spending around it."""
-    known = {}
-    for t in cfg["trips"].values():
-        known.setdefault(slug(t["trip_id"]), t["trip_id"])
-        known.setdefault(slug(t["trip_name"]), t["trip_id"])
-    made = {}
+    """The tag decides the trip: #Guilin2026. Without a year, the payment's own year is used."""
+    known = {slug(t["trip_id"]): t["trip_id"] for t in cfg["trips"].values()}
     for r in rows:
-        if r["_tag"] and r["trip_basis"] != "override":
-            key = slug(r["_tag"])
+        if r["_tag"]:  # a tag in the app also beats an older correction in overrides.csv
+            tag = r["_tag"] if YEAR.search(r["_tag"]) else r["_tag"] + r["date"][:4]
+            key = slug(tag)
             if key not in known:
-                known[key] = made[key] = "tag-" + key
-                cfg["trips"][made[key]] = {"trip_id": made[key], "trip_name": re.sub(r"(?<=\D)20\d\d$", "", r["_tag"]).replace("_", " ").strip(), "start_date": "",
-                                           "end_date": "", "currency": "", "name_source": "tag"}
+                known[key] = "tag-" + key
+                cfg["trips"][known[key]] = {"trip_id": known[key], "trip_name": places.title(tag), "start_date": "",
+                                            "end_date": "", "currency": "", "name_source": "tag"}
             r["trip_id"], r["trip_basis"] = known[key], "tag"
-    ground = sorted({r["date"] for r in rows if r["in_totals"] and r["category"] in ON_THE_GROUND and not r["trip_id"]})
-    for tid in made.values():
-        days = sorted({r["date"] for r in rows if r["trip_id"] == tid and r["category"] in ON_THE_GROUND})
-        if not days:
-            continue  # only bookings so far
-        lo, hi = date.fromisoformat(days[0]), date.fromisoformat(days[-1])
-        for d in map(date.fromisoformat, ground):
-            if 0 <= (d - hi).days <= 2:
-                hi = d
-        for d in map(date.fromisoformat, reversed(ground)):
-            if 0 <= (lo - d).days <= 2:
-                lo = d
-        cfg["trips"][tid].update(start_date=lo.isoformat(), end_date=hi.isoformat())
 
 
-COUNTRY = {"JPY": "Japan", "KRW": "South Korea", "TWD": "Taiwan", "CNY": "Mainland China", "MOP": "Macau", "THB": "Thailand",
-           "VND": "Vietnam", "MYR": "Malaysia", "SGD": "Singapore", "AUD": "Australia", "NZD": "New Zealand", "GBP": "UK",
-           "EUR": "Europe", "USD": "US", "PHP": "Philippines", "IDR": "Indonesia", "DKK": "Denmark", "CHF": "Switzerland"}
-
-
-def find_trips(rows, cfg):
-    """No input needed: travel spending on nearby days is a trip. The currency names the country when it can."""
-    listed = [t for t in cfg["trips"].values() if t["start_date"]]
-    ground = sorted((r for r in rows if r["in_totals"] and r["category"] in ON_THE_GROUND and not r["trip_id"]
-                     and not any(t["start_date"] <= r["date"] <= t["end_date"] for t in listed)), key=lambda r: r["date"])
-    groups = []
-    for r in ground:
-        if groups and (date.fromisoformat(r["date"]) - date.fromisoformat(groups[-1][-1]["date"])).days <= 2:
-            groups[-1].append(r)
+def follow_the_tag(rows):
+    """Untagged travel spending joins a tagged trip only when it is part of the same run of days (gaps of up to 2 days).
+    If two trips share that run it stays unmapped. Flights and trains are never guessed: they are often for another trip."""
+    travel = sorted((r for r in rows if r["group"] == "Travel" and r["in_totals"]), key=lambda r: r["date"])
+    runs = []
+    for r in travel:
+        if runs and (date.fromisoformat(r["date"]) - date.fromisoformat(runs[-1][-1]["date"])).days <= 2:
+            runs[-1].append(r)
         else:
-            groups.append([r])
-    for g in groups:
-        if len(g) < 4:
-            continue
-        lo, hi = g[0]["date"], g[-1]["date"]
-        money = [r["orig_currency"] for r in g if r["orig_currency"] in COUNTRY]
-        place = COUNTRY[max(set(money), key=money.count)] if money else "Trip"
-        month = date.fromisoformat(lo).strftime("%b %Y")
-        cfg["trips"]["auto-" + lo] = {"trip_id": "auto-" + lo, "trip_name": f"{place} {month}", "start_date": lo, "end_date": hi,
-                                      "currency": money[0] if money else "", "name_source": "auto" if money else "place unknown"}
+            runs.append([r])
+    for run in runs:
+        near = {r["trip_id"] for r in run if r["trip_id"]}
+        if len(near) == 1:
+            for r in run:
+                if not r["trip_id"] and not r["trip_basis"] and r["flow"] == "expense" and r["category"] != "Flights & Trains":
+                    r["trip_id"], r["trip_basis"] = next(iter(near)), "near tag"
 
 
 def spread_family(rows, cfg):
@@ -180,22 +159,16 @@ def spread_family(rows, cfg):
 
 def assign_trips(rows, cfg):
     tagged_trips(rows, cfg)
-    find_trips(rows, cfg)
     spread_family(rows, cfg)
-    trips = [t for t in cfg["trips"].values() if t["start_date"]]
-    ahead = cfg["settings"]["trip_booking_lookahead_days"]
+    # Past trips with known dates, then payments made on the same days as a tagged one
+    dated = [t for t in cfg["trips"].values() if t["start_date"]]
     for r in rows:
-        if r["trip_id"] or r["trip_basis"] or r["group"] != "Travel" or r["flow"] != "expense":
-            continue
-        for t in trips:
-            if t["start_date"] <= r["date"] <= t["end_date"]:
-                r["trip_id"], r["trip_basis"] = t["trip_id"], "dates"
-                break
-        else:  # paid before a trip: suggest the next one
-            limit = (date.fromisoformat(r["date"]) + timedelta(days=ahead)).isoformat()
-            nxt = [t for t in trips if r["date"] < t["start_date"] <= limit]
-            if nxt and r["signed_hkd"] < 0:
-                r["trip_id"], r["trip_basis"] = min(nxt, key=lambda t: t["start_date"])["trip_id"], "suggested"
+        if not r["trip_id"] and not r["trip_basis"] and r["group"] == "Travel" and r["flow"] == "expense":
+            for t in dated:
+                if t["start_date"] <= r["date"] <= t["end_date"]:
+                    r["trip_id"], r["trip_basis"] = t["trip_id"], "dates"
+                    break
+    follow_the_tag(rows)
 
 
 def allocate_repayments(rows, cfg):

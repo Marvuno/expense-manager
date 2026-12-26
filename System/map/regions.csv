@@ -1,0 +1,342 @@
+name,latitude,longitude
+Hong Kong,22.302,114.177
+Macau,22.199,113.544
+Xinjiang,43.80,87.60
+Guangxi,22.82,108.32
+Yunnan,25.04,102.71
+Sichuan,30.57,104.07
+Guizhou,26.65,106.63
+Hainan,19.20,109.70
+Sanya,18.253,109.504
+Fujian,26.07,119.30
+Zhejiang,30.27,120.15
+Jiangsu,32.06,118.80
+Anhui,31.82,117.23
+Jiangxi,28.68,115.86
+Hunan,28.23,112.94
+Hubei,30.59,114.30
+Henan,34.75,113.63
+Hebei,38.04,114.51
+Shandong,36.65,117.00
+Shanxi,37.87,112.55
+Shaanxi,34.27,108.95
+Gansu,36.06,103.83
+Qinghai,36.62,101.78
+Ningxia,38.49,106.23
+Inner Mongolia,40.84,111.75
+Tibet,29.65,91.12
+Heilongjiang,45.80,126.53
+Jilin,43.84,126.55
+Liaoning,41.80,123.43
+Guangdong,23.13,113.26
+Yixing,31.34,119.82
+Xian,34.26,108.94
+Huiyang,22.79,114.46
+Huizhou,23.111,114.415
+Dapeng,22.59,114.48
+Da Peng,22.59,114.48
+Hui Yang,22.79,114.46
+Zhangjiajie,29.12,110.48
+Jiuzhaigou,33.26,103.92
+Lijiang,26.87,100.23
+Dali,25.61,100.27
+Shangri La,27.83,99.70
+Huangshan,29.71,118.32
+Yangshuo,24.78,110.49
+Kaiping,22.38,112.70
+Shunde,22.84,113.24
+Hokkaido,43.06,141.35
+Okinawa,26.21,127.68
+Kyushu,33.59,130.40
+Nikko,36.75,139.60
+Hakone,35.23,139.11
+Karuizawa,36.35,138.63
+Takayama,36.15,137.25
+Shirakawago,36.26,136.91
+Ishigaki,24.34,124.16
+Miyakojima,24.80,125.28
+Jeju,33.50,126.53
+Bali,-8.45,115.20
+Lombok,-8.65,116.32
+Phuket,7.89,98.40
+Koh Samui,9.51,100.01
+Samui,9.51,100.01
+Krabi,8.07,98.91
+Pattaya,12.93,100.88
+Boracay,11.97,121.92
+Palawan,9.74,118.74
+Langkawi,6.35,99.80
+Penang,5.41,100.33
+Sabah,5.98,116.07
+Sarawak,1.55,110.35
+Halong,20.95,107.08
+Da Nang,16.07,108.22
+Danang,16.07,108.22
+Hoi An,15.88,108.33
+Sapa,22.34,103.84
+Phu Quoc,10.22,103.97
+Saigon,10.82,106.63
+Siem Reap,13.36,103.86
+Maldives,4.18,73.51
+Kenting,21.95,120.80
+Hualien,23.98,121.60
+Kinmen,24.44,118.32
+England,51.51,-0.13
+Scotland,55.95,-3.19
+Wales,51.48,-3.18
+Highlands,57.48,-4.22
+UK,51.51,-0.13
+USA,39.80,-98.60
+US,39.80,-98.60
+Hawaii,21.31,-157.86
+California,36.78,-119.42
+Florida,28.54,-81.38
+Alaska,61.22,-149.90
+New York,40.713,-74.006
+Tasmania,-42.88,147.33
+Queensland,-27.47,153.03
+Gold Coast,-28.02,153.40
+Cairns,-16.92,145.77
+Queenstown,-45.03,168.66
+Sicily,37.60,14.02
+Tuscany,43.77,11.26
+Bavaria,48.14,11.58
+Santorini,36.39,25.46
+Mykonos,37.45,25.33
+Ibiza,38.91,1.43
+Mallorca,39.57,2.65
+Canary Islands,28.12,-15.43
+Interlaken,46.69,7.86
+Zermatt,46.02,7.75
+Hallstatt,47.56,13.65
+Tromso,69.65,18.96
+Lofoten,68.23,14.57
+Reykjavik,64.15,-21.94
+Lapland,66.50,25.73
+Dubai,25.20,55.27
+Abu Dhabi,24.45,54.38
+Korea,36.38,127.90
+Seoul,37.566,126.978
+Taiwan,23.75,120.95
+China,35.80,103.90
+Mainland China,35.80,103.90
+Malaysia,4.20,102.00
+Indonesia,-6.80,107.60
+Zimbabwe,-19.01,29.85
+Zambia,-13.46,27.78
+Yemen,15.94,47.54
+Vietnam,16.65,106.30
+Venezuela,7.12,-66.19
+Vanuatu,-15.22,166.85
+Uzbekistan,41.76,63.13
+Uruguay,-32.80,-56.02
+Micronesia,6.88,158.23
+N. Mariana Is.,15.20,145.76
+U.S. Virgin Is.,17.74,-64.80
+Guam,13.44,144.77
+American Samoa,-14.31,-170.75
+Puerto Rico,18.23,-66.48
+United States of America,39.53,-99.15
+S. Geo. and the Is.,-54.36,-36.69
+Saint Helena,-15.96,-5.71
+Anguilla,18.22,-63.06
+Falkland Is.,-51.74,-58.76
+Cayman Is.,19.32,-81.26
+Turks and Caicos Is.,21.81,-71.75
+Jersey,49.21,-2.13
+Guernsey,49.46,-2.57
+Isle of Man,54.22,-4.55
+United Kingdom,53.93,-2.51
+United Arab Emirates,23.91,54.31
+Ukraine,49.16,31.25
+Uganda,1.27,32.37
+Turkmenistan,39.11,59.38
+Turkey,38.99,35.42
+Tunisia,34.12,9.55
+Trinidad and Tobago,10.42,-61.29
+Tonga,-21.18,-175.23
+Togo,8.52,0.96
+Timor-Leste,-8.81,125.92
+Thailand,15.13,101.01
+Tanzania,-6.28,34.80
+Tajikistan,38.53,71.02
+Syria,35.03,38.51
+Switzerland,46.80,8.21
+Sweden,62.83,16.74
+eSwatini,-26.56,31.49
+Suriname,4.13,-55.91
+S. Sudan,7.31,30.25
+Sudan,15.99,29.94
+Sri Lanka,7.61,80.70
+Spain,40.40,-3.56
+South Korea,36.46,127.87
+South Africa,-29.01,25.16
+Somalia,4.75,45.71
+Somaliland,9.73,46.25
+Solomon Is.,-9.62,160.18
+Slovakia,48.71,19.48
+Slovenia,46.11,14.80
+Singapore,1.35,103.80
+Sierra Leone,8.57,-11.79
+Seychelles,-4.66,55.47
+Serbia,44.22,20.79
+Senegal,14.37,-14.47
+Saudi Arabia,24.12,44.54
+São Tomé and Principe,0.24,6.61
+San Marino,43.94,12.46
+Samoa,-13.64,-172.43
+St. Vin. and Gren.,13.25,-61.21
+Saint Lucia,13.88,-60.97
+St. Kitts and Nevis,17.33,-62.76
+Rwanda,-1.99,29.92
+Russia,56.38,193.22
+Romania,45.85,24.97
+Qatar,25.31,51.19
+Portugal,39.68,-7.98
+Poland,52.13,19.39
+Philippines,15.96,121.42
+Peru,-9.15,-74.38
+Paraguay,-23.23,-58.40
+Papua New Guinea,-6.61,144.24
+Panama,8.53,-80.11
+Palau,7.50,134.58
+Pakistan,29.95,69.34
+Oman,20.57,56.08
+Norway,64.24,13.91
+North Korea,40.15,127.19
+Nigeria,9.59,8.09
+Niger,17.42,9.39
+Nicaragua,12.85,-85.03
+New Zealand,-43.97,170.53
+Niue,-19.06,-169.87
+Netherlands,52.28,5.65
+Aruba,12.54,-70.00
+Curaçao,12.19,-68.97
+Nepal,28.25,83.92
+Namibia,-22.13,17.21
+Mozambique,-17.27,35.53
+Morocco,29.84,-8.46
+W. Sahara,24.23,-12.22
+Montenegro,42.79,19.24
+Mongolia,46.83,103.05
+Moldova,47.19,28.46
+Mexico,23.94,-102.51
+Mauritius,-20.28,57.57
+Mauritania,20.26,-10.35
+Malta,35.89,14.43
+Mali,17.35,-3.54
+Malawi,-13.22,34.29
+Madagascar,-19.38,46.70
+Macedonia,41.60,21.68
+Luxembourg,49.76,6.08
+Lithuania,55.33,23.89
+Liechtenstein,47.13,9.54
+Libya,27.03,18.01
+Liberia,6.45,-9.32
+Lesotho,-29.58,28.23
+Lebanon,33.92,35.88
+Latvia,56.85,24.91
+Laos,18.51,103.74
+Kyrgyzstan,41.46,74.53
+Kuwait,29.31,47.56
+Kosovo,42.57,20.87
+Kiribati,1.83,-157.34
+Kenya,0.60,37.80
+Kazakhstan,48.16,67.29
+Jordan,31.24,36.77
+Japan,36.65,137.99
+Jamaica,18.16,-77.32
+Italy,43.53,12.15
+Israel,31.47,35.01
+Palestine,31.95,35.26
+Ireland,53.17,-8.13
+Iraq,33.04,43.74
+Iran,32.58,54.27
+India,22.91,79.59
+Iceland,64.99,-18.57
+Hungary,47.16,19.40
+Honduras,14.82,-86.62
+Haiti,18.92,-72.68
+Guyana,4.80,-58.98
+Guinea-Bissau,12.07,-14.92
+Guinea,10.43,-10.94
+Guatemala,15.69,-90.37
+Grenada,12.11,-61.68
+Greece,39.48,22.58
+Ghana,7.95,-1.22
+Germany,51.09,10.37
+Georgia,42.17,43.51
+Gambia,13.45,-15.40
+Gabon,-0.59,11.79
+France,46.62,2.45
+St. Pierre and Miquelon,46.95,-56.33
+Wallis and Futuna Is.,-14.29,-178.12
+Fr. Polynesia,-17.67,-149.41
+New Caledonia,-21.32,165.48
+Fr. S. Antarctic Lands,-49.30,69.50
+Åland,60.23,19.95
+Finland,64.50,26.29
+Fiji,-16.52,-29.23
+Ethiopia,8.62,39.60
+Estonia,58.69,25.83
+Eritrea,15.36,38.83
+Eq. Guinea,1.57,10.47
+El Salvador,13.74,-88.87
+Egypt,26.50,29.86
+Ecuador,-1.44,-78.39
+Dominican Rep.,18.89,-70.51
+Dominica,15.43,-61.36
+Djibouti,11.75,42.56
+Greenland,74.72,-41.36
+Faeroe Is.,62.17,-6.88
+Denmark,56.24,9.35
+Czechia,49.73,15.31
+N. Cyprus,35.27,33.56
+Cyprus,34.92,33.01
+Cuba,21.61,-78.93
+Croatia,45.16,16.42
+Côte d'Ivoire,7.63,-5.57
+Costa Rica,9.98,-84.19
+Dem. Rep. Congo,-2.88,23.64
+Congo,-0.84,15.22
+Comoros,-11.67,43.34
+Colombia,3.91,-73.08
+Chile,-35.75,-71.31
+Chad,15.33,18.64
+Central African Rep.,6.57,20.47
+Cabo Verde,15.09,-23.64
+Canada,57.93,-102.37
+Cameroon,5.69,12.74
+Cambodia,12.72,104.90
+Myanmar,21.22,96.49
+Burundi,-3.36,29.88
+Burkina Faso,12.27,-1.75
+Bulgaria,42.77,25.22
+Brunei,4.50,114.59
+Brazil,-10.84,-53.12
+Botswana,-22.18,23.80
+Bosnia and Herz.,44.17,17.77
+Bolivia,-16.71,-64.68
+Bhutan,27.41,90.40
+Benin,9.64,2.33
+Belize,17.19,-88.72
+Belgium,50.64,4.64
+Belarus,53.53,28.03
+Barbados,13.19,-59.55
+Bangladesh,23.90,90.22
+Bahrain,26.05,50.54
+Bahamas,24.69,-78.04
+Azerbaijan,40.34,47.66
+Austria,47.59,14.13
+Australia,-25.57,134.36
+Indian Ocean Ter.,-10.50,105.67
+Heard I. and McDonald Is.,-53.08,73.52
+Armenia,40.29,44.93
+Argentina,-35.18,-65.16
+Antigua and Barb.,17.08,-61.78
+Angola,-12.33,17.56
+Andorra,42.55,1.57
+Algeria,28.16,2.62
+Albania,41.14,20.05
+Afghanistan,33.84,66.01
+Siachen Glacier,35.40,77.18
