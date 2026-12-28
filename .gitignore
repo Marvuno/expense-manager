@@ -3,3 +3,4 @@ System/data/
 System/review/
 __pycache__/
 .venv/
+.env

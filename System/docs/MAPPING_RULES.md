@@ -52,6 +52,7 @@ A name can have several lines in `config/places.csv`, as `Exchange` does. Trips 
 ## Dashboard Preferences
 
 - One offline HTML file built from `template.html`. No internet needed.
+- The same file is used on a phone, where nothing may scroll sideways except the year bar. Under 760 px, Monthly Statement shows only the totals by month, and Trip Statement is hidden because each trip already shows its categories.
 - Titles and labels in Title Case. Plain sentences for notes.
 - No comparison with last year on Overview or in category details. Year by year history belongs on the Net Worth page.
 - Show shares in percent. No savings rate; use Net Worth Change.
