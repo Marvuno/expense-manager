@@ -66,52 +66,66 @@ class Telegram(unittest.TestCase):
 
     def run_bot(self, *batches):
         self.replies = [b if isinstance(b, tuple) else (200, b if callable(b) else {"result": b}) for b in batches]
-        with self.assertRaises(SystemExit) as end:
+        said = ""
+        try:
             bot.main(self.root)
-        self.assertNotIn(TOKEN, self.screen.getvalue() + str(end.exception))
-        return str(end.exception)
+        except SystemExit as e:
+            said = str(e)
+        self.assertNotIn(TOKEN, self.screen.getvalue() + said)
+        return said
 
     def sent(self, method):
         return [b.decode() for m, b in self.calls if m == method]
 
-    def test_one_dashboard_however_many_taps(self):
+    def send(self, as_of=date(2026, 12, 28)):
+        with mock.patch.object(bot, "data_date", return_value=as_of):
+            ok = bot.send_after_refresh(self.root)
+        self.assertNotIn(TOKEN, self.screen.getvalue())
+        return ok
+
+    def test_refresh_sends_it_once_without_listening(self):
         self.saved()
-        with mock.patch.object(bot, "rebuild", return_value=date(2026, 12, 28)) as rebuild:
-            self.run_bot([msg(1, "Get Dashboard"), msg(2, "/dashboard"), msg(3, "Get Dashboard")])
-        self.assertEqual(rebuild.call_count, 1)
+        self.assertTrue(self.send())
+        self.assertEqual([m for m, _ in self.calls], ["sendDocument"])
         (page,) = self.sent("sendDocument")
-        for part in ('filename="Dashboard 2026-12-28.html"', "Data Up to 28 Dec 2026", "<p>帳目</p>"):
+        for part in ('filename="Dashboard 2026-12-28.html"', "Data Up to 28 Dec 2026", "<p>帳目</p>", '"remove_keyboard": true'):
             self.assertIn(part, page)
 
-    def test_strangers_and_groups_get_nothing(self):
-        self.saved()
-        with mock.patch.object(bot, "rebuild") as rebuild:
-            self.run_bot([msg(1, "Get Dashboard", who=8), msg(2, "Get Dashboard", kind="group")])
-        rebuild.assert_not_called()
-        self.assertEqual({m for m, _ in self.calls}, {"getUpdates"})
+    def test_refresh_stays_quiet_without_telegram(self):
+        self.assertTrue(self.send())
+        self.env.write_text(f"TELEGRAM_TOKEN={TOKEN}\nTELEGRAM_CHAT_ID=\n")
+        self.assertTrue(self.send())
+        self.assertFalse(self.calls or self.screen.getvalue())
 
-    def test_a_failed_refresh_says_why(self):
+    def test_refresh_tries_again_then_says_it_was_not_sent(self):
         self.saved()
-        with mock.patch.object(bot, "rebuild", side_effect=SystemExit("Backup folder not found.")):
-            self.run_bot([msg(1, "Get Dashboard")])
-        self.assertIn("Backup folder not found.", self.sent("sendMessage")[0])
-        self.assertFalse(self.sent("sendDocument"))
+        with mock.patch.object(bot, "call", side_effect=[bot.TelegramError(0, "lost"), None]) as call:
+            self.assertTrue(self.send())
+        self.assertEqual(call.call_count, 2)
+        with mock.patch.object(bot, "call", side_effect=bot.TelegramError(0, "Telegram could not be reached")) as call:
+            self.assertFalse(self.send())
+        self.assertEqual(call.call_count, 3)
+        with mock.patch.object(bot, "call", side_effect=bot.TelegramError(401, "Unauthorized")) as call:
+            self.assertFalse(self.send())
+        self.assertEqual(call.call_count, 1)
+        self.assertIn("updated on this PC, but it was not sent", self.screen.getvalue())
 
-    def test_it_keeps_going_after_a_lost_connection(self):
-        self.saved()
-        with mock.patch.object(bot, "rebuild", return_value=date(2026, 12, 28)):
-            self.run_bot((502, {}), (409, {"description": "Conflict"}), [msg(1, "Get Dashboard")])
-        self.assertEqual(len(self.sent("sendDocument")), 1)
+    def test_two_programs_on_one_bot_is_explained(self):
+        self.env.write_text(f"TELEGRAM_TOKEN={TOKEN}\n")
+        self.assertIn("Another program", self.run_bot((409, {})))
 
-    def test_two_programs_on_one_bot_stops(self):
+    def test_already_connected_just_says_so(self):
         self.saved()
-        self.assertIn("Another program", self.run_bot(*[(409, {})] * 5))
+        self.assertEqual(self.run_bot(), "")
+        self.assertFalse(self.calls)
+        self.assertIn("connected", self.screen.getvalue())
 
     def test_only_the_code_on_the_pc_connects(self):
         self.env.write_text(f"# mine\nTELEGRAM_TOKEN = \"{TOKEN}\"\nTELEGRAM_CHAT_ID=\n", encoding="utf-8-sig")
         def right_code():
             return {"result": [msg(2, self.screen.getvalue().split("send this code: ")[1][:8], who=7)]}
-        self.run_bot([msg(1, "00", who=8)], right_code)
+        self.run_bot([msg(1, "00", who=8)], (502, {}), [msg(3, "hi", kind="group")], right_code, [])
+        self.assertIn("Connected", self.sent("sendMessage")[0])
         self.assertEqual(self.env.read_text(), f'# mine\nTELEGRAM_TOKEN = "{TOKEN}"\nTELEGRAM_CHAT_ID=7\n')
 
     def test_a_missing_env_is_made_and_explained(self):
@@ -125,12 +139,6 @@ class Telegram(unittest.TestCase):
         self.run_bot()
         self.assertEqual(bot.read_env(self.env), {"TELEGRAM_TOKEN": TOKEN, "TELEGRAM_CHAT_ID": "7"})
         self.assertFalse(old.exists())
-
-    def test_nobody_is_asked_when_the_folder_is_gone(self):
-        (self.root / "config").mkdir()
-        (self.root / "config" / "settings.json").write_text('{"backup_folder": "gone", "backup_pattern": "*.db"}')
-        with mock.patch.object(bot.load, "find_backup_folder", return_value=None), self.assertRaisesRegex(SystemExit, "Google Drive"):
-            bot.rebuild(self.root)
 
 
 if __name__ == "__main__":

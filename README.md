@@ -23,7 +23,7 @@ Turns the backups of an Android expense app into one offline dashboard: income a
 6. **If you are not the owner of this project, do "Make It Yours" below first.**
 7. Double-click `Refresh.bat`. The first time, it looks for your backup folder and remembers it. If it cannot find it, it asks you to paste the folder.
 
-`Dashboard.html` opens when it is done.
+Open `Dashboard.html` when it is done.
 
 ## Make It Yours
 
@@ -43,8 +43,8 @@ Amounts are shown in HK$. For another currency, replace `HK$` in `System/templat
 | File | What It Does |
 |---|---|
 | `Dashboard.html` | Your dashboard. Open it any time, even offline |
-| `Refresh.bat` | Reads the newest backup in your Google Drive, updates the dashboard and opens it |
-| `Telegram.bat` | Optional. Sends the dashboard to your phone when you ask for it |
+| `Refresh.bat` | Reads the newest backup in your Google Drive, updates the dashboard, and sends it to your phone if Telegram is connected |
+| `Telegram.bat` | Optional. Connects Telegram, once |
 | `System` | Everything that runs behind the scenes |
 
 To see a trip on the map, add a tag such as `#Tokyo2027` to one payment. See `System/docs/ENTRY_GUIDE.md`.
@@ -55,11 +55,9 @@ To see a trip on the map, add a tag such as `#Tokyo2027` to one payment. See `Sy
 2. Copy `.env.example`, name the copy `.env`, open it in Notepad and paste the token after `TELEGRAM_TOKEN=`. Running `Telegram.bat` once also makes the file for you.
 3. Double-click `Telegram.bat`. Send your new bot the 8-digit code shown on your computer. It fills in `TELEGRAM_CHAT_ID` by itself.
 
-From then on, press **Get Dashboard** in Telegram. It reads your newest backup and sends you `Dashboard.html`. Tap the file to open it in your phone's browser.
+From then on, `Refresh.bat` sends you `Dashboard.html` each time it runs. Tap the file to open it in your phone's browser. `Telegram.bat` is not needed again.
 
-- Your computer must be on, awake and online, with `Telegram.bat` open. A request made within a day of it being off is answered when it is back.
-- To start it with Windows: press Win + R, type `shell:startup`, and put a shortcut to `Telegram.bat` in that folder.
-- To disconnect, close `Telegram.bat` and delete `.env`. To connect another phone account, clear `TELEGRAM_CHAT_ID`. If the token ever leaks, send `/revoke` to BotFather.
+- To disconnect, delete `.env`. To connect another phone account, clear `TELEGRAM_CHAT_ID` and run `Telegram.bat`. If the token ever leaks, send `/revoke` to BotFather.
 
 ## If Something Goes Wrong
 
@@ -68,7 +66,8 @@ From then on, press **Get Dashboard** in Telegram. It reads your newest backup a
 | Python is not installed | Install Python, tick "Add Python to PATH", then run `Refresh.bat` again |
 | Backup folder not found | Open Google Drive for desktop and wait for it to sync, or paste the folder |
 | Damaged or still syncing | Wait a minute and try again |
-| Another program is using this bot | Close the other `Telegram.bat`, or make a new bot in BotFather |
+| It was not sent to Telegram | The dashboard on your computer is still updated. Check your internet, then run `Refresh.bat` again |
+| Another program is using this bot | Make a new bot in BotFather |
 | Everything shows 0 | Your account name in `accounts.csv` does not match the app |
 
 The old dashboard stays as it was if a refresh fails.
@@ -76,7 +75,7 @@ The old dashboard stays as it was if a refresh fails.
 ## Your Privacy
 
 - Everything runs on your computer, and your backups are only read, never changed. Your records are sent online only if you connect Telegram.
-- With Telegram, each dashboard you ask for is a file with all your records, stored in your Telegram chat. Bot chats are not end-to-end encrypted. The bot only answers you.
+- With Telegram, each dashboard sent is a file with all your records, stored in your Telegram chat. Bot chats are not end-to-end encrypted. It is only sent to you.
 - `.env` holds the bot's token. Never share or upload it.
 - `Dashboard.html` holds all your records. Do not share or upload it.
 - `System/config` can hold real amounts and notes. Keep your own copy of this project private.

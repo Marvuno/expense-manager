@@ -1,23 +1,22 @@
-"""What Telegram.bat runs: send the dashboard to your phone when you ask for it in Telegram.
+"""Sends the dashboard to your phone in Telegram after each Refresh.bat (--send). Telegram.bat connects it the first time.
 
-It asks Telegram for new messages, so no port is opened on this PC. It only answers the one person who connected it.
+It asks Telegram for messages only while connecting, so no port is opened on this PC. It only ever sends to the one person who connected it.
 The bot's token and your Telegram ID are kept in .env in the front folder, which is never committed."""
 import hmac
 import json
 import re
 import secrets
 import sqlite3
+import sys
 import time
 import urllib.error
 import urllib.request
 from datetime import date
 from uuid import uuid4
 
-from . import load, refresh
+from . import load
 
 API = "https://api.telegram.org"
-BUTTON = "Get Dashboard"
-KEYBOARD = {"keyboard": [[{"text": BUTTON}]], "resize_keyboard": True, "is_persistent": True}
 TOKEN = re.compile(r"\d{6,}:[\w-]{30,}")
 
 
@@ -54,10 +53,6 @@ def call(token, method, fields=None, file=None, timeout=30):
         raise TelegramError(0, "Telegram could not be reached") from None
 
 
-def say(token, chat, text):
-    call(token, "sendMessage", {"chat_id": chat, "text": text, "reply_markup": KEYBOARD})
-
-
 def new_messages(token, offset, wait=50):
     """Private messages since the last look, and where to start next time."""
     found = call(token, "getUpdates", {"offset": offset, "timeout": wait, "allowed_updates": ["message"]}, timeout=wait + 15)
@@ -66,11 +61,7 @@ def new_messages(token, offset, wait=50):
     return [u["message"] for u in found if u.get("message", {}).get("chat", {}).get("type") == "private"], offset
 
 
-def rebuild(root):
-    """Same as Refresh.bat, but there is nobody at the PC to answer a question."""
-    def nobody(_):
-        raise SystemExit("Your backup folder was not found. Is Google Drive running on your PC?")
-    refresh.main(root, nobody)
+def data_date(root):
     con = sqlite3.connect(root / "data" / "clean" / "expense_manager.db")
     try:
         return date.fromisoformat(con.execute("SELECT as_of FROM build_info").fetchone()[0])
@@ -78,30 +69,36 @@ def rebuild(root):
         con.close()
 
 
-def send_dashboard(token, chat, root):
-    try:
-        call(token, "sendChatAction", {"chat_id": chat, "action": "upload_document"})
-        as_of = rebuild(root)
-    except SystemExit as e:
-        return say(token, chat, f"The dashboard was not updated.\n{e}")
-    except TelegramError:
-        raise
-    except Exception as e:
-        print(f"Refresh failed: {type(e).__name__}: {e}")
-        return say(token, chat, "The dashboard was not updated. Run Refresh.bat on your PC to see why.")
+def send_page(token, chat, root, as_of):
     page = (root.parent / "Dashboard.html").read_bytes()
-    call(token, "sendDocument", {"chat_id": chat, "caption": f"Data Up to {as_of.day} {as_of:%b %Y}", "reply_markup": KEYBOARD},
+    call(token, "sendDocument", {"chat_id": chat, "caption": f"Data Up to {as_of.day} {as_of:%b %Y}", "reply_markup": {"remove_keyboard": True}},
          (f"Dashboard {as_of}.html", page), timeout=180)
     print(f"Sent the dashboard, data up to {as_of}")
 
 
-def answer(token, owner, messages, root):
-    """Several taps while the PC was off or busy still get one dashboard."""
-    mine = [(m.get("text") or "").strip() for m in messages if m.get("from", {}).get("id") == owner]
-    if any(x == BUTTON or x.split("@")[0] == "/dashboard" for x in mine):
-        send_dashboard(token, owner, root)
-    elif mine:
-        say(token, owner, f"Press {BUTTON} to get your latest dashboard.")
+def send_after_refresh(root=load.ROOT):
+    """Send the dashboard Refresh.bat has just made, then stop. Does nothing if Telegram was never connected.
+    Returns False if it should have been sent but was not."""
+    env = read_env(root.parent / ".env")
+    if not (env.get("TELEGRAM_TOKEN") and env.get("TELEGRAM_CHAT_ID")) and not (root / "data" / "telegram.json").exists():
+        return True
+    try:
+        token, owner, _ = settings(root)
+        print("Sending the dashboard to Telegram...")
+        for wait in (5, 15, 0):
+            try:
+                send_page(token, owner, root, data_date(root))
+                return True
+            except TelegramError as e:
+                if not wait or 400 <= e.code < 500 and e.code != 429:
+                    raise
+                time.sleep(max(wait, min(e.wait, 60)))
+    except TelegramError as e:
+        why = "Telegram does not know this token. Check TELEGRAM_TOKEN in .env." if e.code in (401, 404) else e
+    except (SystemExit, OSError, ValueError, KeyError, sqlite3.Error) as e:
+        why = e
+    print(f"The dashboard is updated on this PC, but it was not sent to Telegram.\n{why}")
+    return False
 
 
 def read_env(path):
@@ -182,36 +179,20 @@ def connect(token, path):
 
 def main(root=load.ROOT):
     token, owner, path = settings(root)
-    offset = 0
     if not owner:
         owner, offset = connect(token, path)
         try:
-            say(token, owner, f"Connected. Press {BUTTON} whenever you want your latest dashboard.")
+            call(token, "getUpdates", {"offset": offset, "timeout": 0})  # marks the code as read
+            call(token, "sendMessage", {"chat_id": owner, "text": "Connected. Each time you refresh, your dashboard is sent here."})
         except TelegramError as e:
             print(e)
-    print("\nTelegram is on. Keep this window open. Close it to stop.")
-    clashes = pause = 0
-    while True:
-        try:
-            messages, offset = new_messages(token, offset)
-            clashes = 0
-            if messages:
-                answer(token, owner, messages, root)
-            pause = 0
-        except TelegramError as e:
-            if e.code in (401, 404):
-                raise SystemExit("Telegram does not know this token. Check TELEGRAM_TOKEN in .env.")
-            clashes = clashes + 1 if e.code == 409 else 0
-            if clashes >= 5:
-                raise SystemExit("Another program is using this bot, or Telegram.bat is already open.")
-            if not pause:
-                print(f"{e}. Trying again...")
-            pause = min(60, pause * 2 or 5)
-            time.sleep(max(pause, e.wait))
+    print("\nTelegram is connected. Refresh.bat sends your dashboard to your phone. You can close this window.")
 
 
 if __name__ == "__main__":
     try:
+        if "--send" in sys.argv[1:]:
+            sys.exit(0 if send_after_refresh() else 1)
         main()
     except KeyboardInterrupt:
         pass

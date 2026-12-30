@@ -15,7 +15,8 @@ exit /b 1
 %PY% -c "import tzdata" >nul 2>&1 || %PY% -m pip install -q tzdata
 %PY% -m expense_manager.refresh
 if errorlevel 1 goto failed
-start "" "%~dp0Dashboard.html"
+%PY% -m expense_manager.telegram_bot --send
+if errorlevel 1 pause
 timeout /t 5 >nul
 exit /b 0
 :failed

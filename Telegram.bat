@@ -14,10 +14,5 @@ exit /b 1
 :ready
 %PY% -c "import tzdata" >nul 2>&1 || %PY% -m pip install -q tzdata
 %PY% -m expense_manager.telegram_bot
-if errorlevel 1 goto failed
-exit /b 0
-:failed
 echo.
-echo Telegram is off.
 pause
-exit /b 1
